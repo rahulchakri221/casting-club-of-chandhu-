@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandu Casting Club | చందు కాస్టింగ్ క్లబ్ — Hyderabad & Pan-India</title>
+  <meta name="description" content="Official Portfolio & Casting Portal of Chandu Casting Club, Malkajgiri, Hyderabad. Film & Web Series Casting, Auditions, Screen Tests & Talent Scouting." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+
+  <!-- Cinematic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700;800&family=Noto+Sans+Telugu:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070709',
+            velvet: '#110d12',
+            crimson: '#9e1b24',
+            gold: '#e5b84b',
+            goldLight: '#f8dc88',
+            charcoal: '#16161d'
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            bebas: ['Bebas Neue', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            telugu: ['Noto Sans Telugu', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070709;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Gold Shimmer Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f8dc88 0%, #e5b84b 45%, #b8861e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.16);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 22, 30, 0.85), rgba(12, 11, 16, 0.95));
+      border: 1px solid rgba(229, 184, 75, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229, 184, 75, 0.55);
+      box-shadow: 0 25px 60px rgba(229, 184, 75, 0.12);
+    }
+
+    /* Animated Dropdown Menu */
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.97);
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dropdown-parent:hover .dropdown-menu,
+    .dropdown-parent.active .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .dropdown-item {
+      transition: all 0.25s ease;
+    }
+    .dropdown-item:hover {
+      background: rgba(229, 184, 75, 0.12);
+      padding-left: 1.25rem;
+      color: #f8dc88;
+    }
+
+    /* Cinematic Photo Frame */
+    .cine-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(229, 184, 75, 0.25);
+    }
+    .cine-frame img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .cine-frame:hover img {
+      transform: scale(1.07);
+    }
+    .cine-overlay {
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.95) 5%, rgba(7, 7, 9, 0.4) 50%, transparent 100%);
+    }
+
+    /* Spotlight Glow */
+    .spotlight {
+      background: radial-gradient(circle at 50% 0%, rgba(158, 27, 36, 0.28), rgba(229, 184, 75, 0.08) 45%, transparent 75%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+  <div class="film-grain"></div>
+
+  <!-- STICKY CINEMATIC NAVIGATION WITH DROPDOWNS -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-gold/70 shadow-lg shadow-gold/20 group-hover:scale-105 transition">
+            <img src="logo.jpg" alt="Chandu Casting Club Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/110d12/e5b84b?text=CCC'">
+          </div>
+          <div>
+            <span class="block font-cinzel text-lg sm:text-xl font-bold tracking-wider text-gold-gradient leading-none">
+              CHANDU CASTING CLUB
+            </span>
+            <span class="block font-telugu text-xs text-gray-400 tracking-wide mt-1">
+              చందు కాస్టింగ్ క్లబ్ • Hyderabad
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu with Multi-Level Dropdowns -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <a href="#home" class="text-gray-200 hover:text-gold transition">Home</a>
+          <a href="#director" class="text-gray-200 hover:text-gold transition">Casting Director</a>
+
+          <!-- Services Dropdown -->
+          <div class="relative dropdown-parent py-6">
+            <button class="flex items-center gap-1.5 text-gray-200 hover:text-gold transition focus:outline-none">
+              <span>Casting Services</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-gold transition-transform duration-300"></i>
+            </button>
+            <div class="dropdown-menu absolute left-0 top-full w-72 rounded-2xl bg-[#100e14]/95 backdrop-blur-xl border border-gold/25 shadow-2xl p-2">
+              <a href="#services" class="dropdown-item flex items-start gap-3 p-3 rounded-xl">
+                <i class="fa-solid fa-film text-gold mt-1"></i>
+                <div>
+                  <p class="font-semibold text-white">Film & Web Series Casting</p>
+                  <p class="text-xs text-gray-400">Lead, Supporting & Character Roles</p>
+                </div>
+              </a>
+              <a href="#services" class="dropdown-item flex items-start gap-3 p-3 rounded-xl">
+                <i class="fa-solid fa-video text-gold mt-1"></i>
+                <div>
+                  <p class="font-semibold text-white">Auditions & Screen Tests</p>
+                  <p class="text-xs text-gray-400">Studio Look-Tests & Camera Auditions</p>
+                </div>
+              </a>
+              <a href="#services" class="dropdown-item flex items-start gap-3 p-3 rounded-xl">
+                <i class="fa-solid fa-star text-gold mt-1"></i>
+                <div>
+                  <p class="font-semibold text-white">Talent Scouting</p>
+                  <p class="text-xs text-gray-400">Fresh Faces & Trained Theater Artists</p>
+                </div>
+              </a>
+              <a href="#services" class="dropdown-item flex items-start gap-3 p-3 rounded-xl">
+                <i class="fa-solid fa-earth-asia text-gold mt-1"></i>
+                <div>
+                  <p class="font-semibold text-white">Pan-India Coordination</p>
+                  <p class="text-xs text-gray-400">Tollywood & Multilingual Projects</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portfolio Dropdown -->
+          <div class="relative dropdown-parent py-6">
+            <button class="flex items-center gap-1.5 text-gray-200 hover:text-gold transition focus:outline-none">
+              <span>Studio & Gallery</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-gold"></i>
+            </button>
+            <div class="dropdown-menu absolute left-0 top-full w-64 rounded-2xl bg-[#100e14]/95 backdrop-blur-xl border border-gold/25 shadow-2xl p-2">
+              <a href="#gallery" class="dropdown-item block px-4 py-2.5 rounded-xl text-gray-200">On-Set & Celebrity Moments</a>
+              <a href="#gallery" class="dropdown-item block px-4 py-2.5 rounded-xl text-gray-200">Studio Audition Wall</a>
+              <a href="#reviews" class="dropdown-item block px-4 py-2.5 rounded-xl text-gray-200">4.3★ Google Studio Reviews</a>
+            </div>
+          </div>
+
+          <a href="#location" class="text-gray-200 hover:text-gold transition">Malkajgiri Studio</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://www.instagram.com/chandu_casting_director?cnvx=bnB6aXA0cDZwbnMx" target="_blank" rel="noopener"
+             class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-obsidian transition" title="Instagram">
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+          <a href="#audition-form"
+             class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-amber-500 text-obsidian font-bold text-sm tracking-wide hover:shadow-lg hover:shadow-gold/30 transition">
+            Submit Audition
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-xl border border-gold/30 flex items-center justify-center text-gold">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Expandable Drawer with Accordion Dropdowns -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-[#0c0b10] border-t border-gold/20 px-5 pt-4 pb-6 space-y-3">
+      <a href="#home" class="block py-2 text-gray-200 hover:text-gold font-medium mobile-link">Home</a>
+      <a href="#director" class="block py-2 text-gray-200 hover:text-gold font-medium mobile-link">Casting Director: Chandu</a>
+      
+      <!-- Mobile Accordion Dropdown -->
+      <div class="border-y border-white/10 py-2">
+        <button id="mobileServiceToggle" class="w-full flex items-center justify-between py-1.5 text-gold font-semibold">
+          <span>Casting Services</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform" id="mobileServiceIcon"></i>
+        </button>
+        <div id="mobileServiceList" class="hidden pl-3 pt-2 space-y-2 text-sm text-gray-300">
+          <a href="#services" class="block py-1 mobile-link">• Film & Web Series Casting</a>
+          <a href="#services" class="block py-1 mobile-link">• Auditions & Screen Tests</a>
+          <a href="#services" class="block py-1 mobile-link">• Talent Scouting</a>
+          <a href="#services" class="block py-1 mobile-link">• Pan-India Coordination</a>
+        </div>
+      </div>
+
+      <a href="#gallery" class="block py-2 text-gray-200 hover:text-gold font-medium mobile-link">Studio & Audition Gallery</a>
+      <a href="#location" class="block py-2 text-gray-200 hover:text-gold font-medium mobile-link">Studio Location (Malkajgiri)</a>
+
+      <div class="pt-3 flex gap-3">
+        <a href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club,%20I%20would%20like%20to%20apply%20for%20auditions." target="_blank"
+           class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-center text-sm">
+          <i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp
+        </a>
+        <a href="https://www.instagram.com/chandu_casting_director?cnvx=bnB6aXA0cDZwbnMx" target="_blank"
+           class="flex-1 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 text-white font-semibold text-center text-sm">
+          <i class="fa-brands fa-instagram mr-1.5"></i> Instagram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO LANDING SECTION -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden spotlight">
+    <!-- Background Theater Image with Parallax -->
+    <div class="absolute inset-0 z-0">
+      <img src="hero-theater.jpg" alt="Chandu Casting Club Grand Theater Premiere"
+           class="w-full h-full object-cover object-center opacity-45 scale-105" id="heroBg"
+           onerror="this.style.display='none'">
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Hero Typography -->
+        <div class="lg:col-span-7 space-y-6 hero-stagger">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson/25 border border-gold/30 text-goldLight text-xs font-semibold tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+            The Gateway to Indian Cinema • Hyderabad
+          </div>
+
+          <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08]">
+            <span class="block text-white">CHANDU</span>
+            <span class="block text-gold-gradient">CASTING CLUB</span>
+          </h1>
+
+          <p class="font-telugu text-lg sm:text-xl text-goldLight/90 font-medium">
+            చందు కాస్టింగ్ క్లబ్ — వెండితెరపై మీ నటనా ప్రయాణానికి తొలి అడుగు
+          </p>
+
+          <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Discovering the next big-screen icons for Tollywood, Web Series, and Pan-India productions. From structured studio screen tests in Malkajgiri to direct director-level talent coordination.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#audition-form"
+               class="px-7 py-4 rounded-full bg-gradient-to-r from-gold via-amber-400 to-gold text-obsidian font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-gold/25 hover:scale-105 transition flex items-center gap-2">
+              <i class="fa-solid fa-clapperboard"></i>
+              <span>Apply for Auditions</span>
+            </a>
+            <a href="https://wa.me/917674808090?text=Hi%20Chandu%20Garu,%20I%20visited%20Chandu%20Casting%20Club%20website%20and%20want%20to%20share%20my%20acting%20profile." target="_blank"
+               class="px-7 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-gold/40 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+              <span>+91 76748 08090</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges from Google Maps -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <p class="font-bebas text-3xl text-gold tracking-wider">4.3 ★</p>
+              <p class="text-xs text-gray-400">Google Studio Rating</p>
+            </div>
+            <div>
+              <p class="font-bebas text-3xl text-white tracking-wider">PAN-INDIA</p>
+              <p class="text-xs text-gray-400">Film & OTT Network</p>
+            </div>
+            <div>
+              <p class="font-bebas text-3xl text-gold tracking-wider">HYDERABAD</p>
+              <p class="text-xs text-gray-400">Malkajgiri Studio</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Showcase Card (Theater Screen Photo) -->
+        <div class="lg:col-span-5 hero-stagger">
+          <div class="relative rounded-2xl p-2 bg-gradient-to-b from-gold/40 via-crimson/30 to-transparent shadow-2xl">
+            <div class="cine-frame aspect-[16/10] bg-charcoal">
+              <img src="hero-theater.jpg" alt="Chandu Casting Club Cinema Banner" class="w-full h-full object-cover">
+              <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-5">
+                <span class="text-[11px] uppercase tracking-widest text-gold font-bold">Official Studio Banner</span>
+                <p class="font-cinzel text-lg font-bold text-white">Casting Director: Chandu</p>
+                <p class="text-xs text-gray-300">Film & Web Series Casting • Screen Tests • Talent Scouting</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CASTING DIRECTOR SPOTLIGHT SECTION -->
+  <section id="director" class="py-24 relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Director Portrait -->
+        <div class="lg:col-span-5 reveal-up">
+          <div class="relative max-w-md mx-auto">
+            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-crimson/40 via-gold/30 to-transparent blur-xl"></div>
+            <div class="relative cine-frame aspect-[3/4] shadow-2xl">
+              <img src="director.jpg" alt="Casting Director Chandu" class="w-full h-full object-cover object-top">
+              <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+                <span class="px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-bold w-fit mb-2">FOUNDER & CASTING DIRECTOR</span>
+                <h3 class="font-cinzel text-2xl font-bold text-white">CHANDU</h3>
+                <p class="text-sm text-gray-300">@chandu_casting_director</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Director Vision & Details -->
+        <div class="lg:col-span-7 space-y-6 reveal-up">
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Leadership & Vision</span>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-white leading-tight">
+            Bridging Raw Talent With <span class="text-gold-gradient">Big Screen Directors</span>
+          </h2>
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+            At <strong class="text-white">Chandu Casting Club</strong>, every aspiring actor receives a fair, camera-ready platform. Led by Casting Director <strong class="text-gold">Chandu</strong> in Hyderabad, our studio specializes in matching authentic expressions, dialect fluency, and screen presence with the exact vision of film directors and production houses.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="glass-card p-5 rounded-2xl">
+              <i class="fa-solid fa-masks-theater text-gold text-2xl mb-3"></i>
+              <h4 class="font-bold text-white text-lg">Character-First Casting</h4>
+              <p class="text-sm text-gray-400 mt-1">Dedicated profiling for lead heroes, heroines, antagonists, character artists, and child actors.</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl">
+              <i class="fa-solid fa-camera-retro text-gold text-2xl mb-3"></i>
+              <h4 class="font-bold text-white text-lg">In-Studio Audition Studio</h4>
+              <p class="text-sm text-gray-400 mt-1">Structured slate introductions, emotional monologue tests, and direct producer shortlisting.</p>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap gap-4">
+            <a href="https://www.instagram.com/chandu_casting_director?cnvx=bnB6aXA0cDZwbnMx" target="_blank"
+               class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/5 border border-gold/30 hover:border-gold text-goldLight font-semibold text-sm transition">
+              <i class="fa-brands fa-instagram text-lg"></i>
+              <span>Follow @chandu_casting_director</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE CASTING SERVICES -->
+  <section id="services" class="py-24 bg-[#0a090e] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+        <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">What We Do</span>
+        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-white mt-2">
+          Cinematic <span class="text-gold-gradient">Casting Services</span>
+        </h2>
+        <p class="text-gray-400 mt-4">End-to-end talent acquisition and audition management for Feature Films, Web Series, Ad Films, and Music Videos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="glass-card rounded-2xl p-7 reveal-up">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold text-white mb-2">Film & Web Series Casting</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Complete casting breakdowns and artist shortlisting for Telugu feature films and digital OTT series.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card rounded-2xl p-7 reveal-up">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-video"></i>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold text-white mb-2">Auditions & Screen Tests</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Professional studio look-tests, script readings, and high-definition audition reels evaluated by directors.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card rounded-2xl p-7 reveal-up">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold text-white mb-2">Talent Scouting</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Discovering fresh faces, regional theater performers, and expressive newcomers across Telangana & Andhra Pradesh.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="glass-card rounded-2xl p-7 reveal-up">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold text-white mb-2">Pan-India Coordination</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Seamless artist scheduling, call-sheet coordination, and on-set casting management across Hyderabad and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL UPLOADED STUDIO & AUDITION GALLERY -->
+  <section id="gallery" class="py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal-up">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Studio Showcase</span>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-white mt-2">
+            Behind The Lens & <span class="text-gold-gradient">Audition Floor</span>
+          </h2>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md">Real moments from Chandu Casting Club studio sessions, industry collaborations, and screen-test days in Malkajgiri.</p>
+      </div>
+
+      <!-- Bento / Cinematic Gallery Grid Integrating Every Photo -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <!-- Photo 1: Studio Wall & Clapboard (Wide) -->
+        <div class="md:col-span-7 cine-frame h-80 sm:h-96 reveal-up cursor-pointer" onclick="openLightbox('studio-wall.jpg', 'Chandu Casting Club — Official Malkajgiri Audition Studio & Clapboard')">
+          <img src="studio-wall.jpg" alt="Chandu Casting Club Studio Wall and Clapboard" class="w-full h-full object-cover">
+          <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+            <span class="text-xs text-gold font-bold uppercase tracking-wider">Malkajgiri Studio</span>
+            <h3 class="font-cinzel text-xl font-bold text-white">Official Audition Floor & Awards Wall</h3>
+          </div>
+        </div>
+
+        <!-- Photo 2: Industry Collaboration (Portrait) -->
+        <div class="md:col-span-5 cine-frame h-80 sm:h-96 reveal-up cursor-pointer" onclick="openLightbox('audition2.jpg', 'Industry Collaboration with Casting Director Chandu')">
+          <img src="audition2.jpg" alt="Chandu with Film Industry Star" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+            <span class="text-xs text-gold font-bold uppercase tracking-wider">Tollywood Network</span>
+            <h3 class="font-cinzel text-xl font-bold text-white">Industry & Celebrity Connections</h3>
+          </div>
+        </div>
+
+        <!-- Photo 3: Female Talent Audition -->
+        <div class="md:col-span-4 cine-frame h-80 sm:h-[420px] reveal-up cursor-pointer" onclick="openLightbox('audition1.jpg', 'Studio Audition Session — Female Lead & Character Talent')">
+          <img src="audition1.jpg" alt="Female Artists at Chandu Casting Club" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+            <span class="text-xs text-gold font-bold uppercase tracking-wider">Talent Auditions</span>
+            <h3 class="font-cinzel text-lg font-bold text-white">Screen Test & Look Profiling</h3>
+          </div>
+        </div>
+
+        <!-- Photo 4: Male Talent & Chandu in front of Clapboard -->
+        <div class="md:col-span-4 cine-frame h-80 sm:h-[420px] reveal-up cursor-pointer" onclick="openLightbox('audition3.jpg', 'On-Floor Audition Session at Chandu Casting Club')">
+          <img src="audition3.jpg" alt="Chandu with Actor in Studio" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+            <span class="text-xs text-gold font-bold uppercase tracking-wider">Casting Call</span>
+            <h3 class="font-cinzel text-lg font-bold text-white">Character & Action Role Auditions</h3>
+          </div>
+        </div>
+
+        <!-- Photo 5: Casting Manager Chandu Collage -->
+        <div class="md:col-span-4 cine-frame h-80 sm:h-[420px] reveal-up cursor-pointer" onclick="openLightbox('collage.jpg', 'Casting Manager Chandu — Production & On-Location Highlights')">
+          <img src="collage.jpg" alt="Casting Manager Chandu Collage" class="w-full h-full object-cover">
+          <div class="absolute inset-0 cine-overlay flex flex-col justify-end p-6">
+            <span class="text-xs text-gold font-bold uppercase tracking-wider">Production Archive</span>
+            <h3 class="font-cinzel text-lg font-bold text-white">Casting Manager Chandu Highlights</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS & AUDITION APPLICATION -->
+  <section id="audition-form" class="py-24 bg-[#0a090e] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left: Google Studio Rating & Verified Reviews -->
+        <div id="reviews" class="lg:col-span-5 space-y-6 reveal-up">
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Verified Studio Reputation</span>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            Rated <span class="text-gold-gradient">4.3 ★</span> on Google
+          </h2>
+          <p class="text-gray-400 text-sm">Trusted by aspiring actors, models, and film teams across Malkajgiri, Secunderabad, and Hyderabad.</p>
+
+          <div class="space-y-4">
+            <div class="glass-card p-5 rounded-2xl">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-white text-sm">Ors Raghava <span class="text-xs text-gray-400 font-normal">• Local Guide</span></span>
+                <span class="text-gold text-xs">★★★★★</span>
+              </div>
+              <p class="text-gray-300 text-sm">"Good 👍 — Supportive casting studio environment in Malkajgiri."</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-white text-sm">Mahesh Mahi</span>
+                <span class="text-gold text-xs">★★★★★</span>
+              </div>
+              <p class="text-gray-300 text-sm">"Super — Great coordination and response for new artists."</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-white text-sm">Harthik Mugyari <span class="text-xs text-gray-400 font-normal">• Local Guide</span></span>
+                <span class="text-gold text-xs">★★★★★</span>
+              </div>
+              <p class="text-gray-300 text-sm">"Verified movie studio & casting hub in Dayanand Nagar, Malkajgiri."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Direct WhatsApp Audition Submission Form -->
+        <div class="lg:col-span-7 reveal-up">
+          <div class="glass-card rounded-3xl p-7 sm:p-10">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+              <div>
+                <h3 class="font-cinzel text-2xl font-bold text-white">Direct Audition Registration</h3>
+                <p class="text-xs text-gray-400">Your profile details are sent directly to Chandu Casting Club WhatsApp (+91 76748 08090)</p>
+              </div>
+            </div>
+
+            <form id="whatsappAuditionForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Full Name *</label>
+                  <input type="text" id="actorName" required placeholder="Enter your name"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:border-gold focus:outline-none text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Age & Gender *</label>
+                  <input type="text" id="actorAge" required placeholder="e.g., 22 / Male or Female"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:border-gold focus:outline-none text-sm">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">City / Current Location *</label>
+                  <input type="text" id="actorCity" required placeholder="e.g., Hyderabad / Secunderabad"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:border-gold focus:outline-none text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Category Applying For *</label>
+                  <select id="actorRole" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:border-gold focus:outline-none text-sm">
+                    <option value="Lead Role (Hero / Heroine)">Lead Role (Hero / Heroine)</option>
+                    <option value="Supporting / Character Artist">Supporting / Character Artist</option>
+                    <option value="Web Series / Short Film">Web Series / Short Film</option>
+                    <option value="Child Artist">Child Artist</option>
+                    <option value="Ad Film / Modeling">Ad Film / Modeling</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Languages Known & Acting Experience</label>
+                <textarea id="actorExp" rows="3" placeholder="Telugu, Hindi, English... Mention prior short films, theater, or training (if any)"
+                          class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:border-gold focus:outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Send Audition Profile on WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE MAPS STUDIO LOCATION SECTION -->
+  <section id="location" class="py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Visit Our Studio</span>
+        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-white mt-2">
+          Studio <span class="text-gold-gradient">Location & Directions</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal-up">
+        
+        <!-- Studio Address & Timings Card -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex items-center gap-3">
+              <img src="logo.jpg" alt="Logo" class="w-12 h-12 rounded-full border border-gold/50 object-cover">
+              <div>
+                <h3 class="font-cinzel text-xl font-bold text-white">Chandu Casting Club</h3>
+                <p class="font-telugu text-xs text-gold">చందు కాస్టింగ్ క్లబ్ • Movie Studio</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-sm text-gray-300 pt-2">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-gold mt-1 text-base"></i>
+                <div>
+                  <p class="font-semibold text-white">Studio Address</p>
+                  <p class="text-gray-400 leading-relaxed">20-427, Ekalavya Nagar, Dayanand Nagar Rd, No 4, Malkajgiri, Secunderabad, Telangana 500047</p>
+                  <p class="text-xs text-gold mt-1">Plus Code: FG4H+MC Malkajgiri, Secunderabad</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-clock text-gold mt-1 text-base"></i>
+                <div>
+                  <p class="font-semibold text-white">Audition & Studio Hours</p>
+                  <p class="text-gray-400">Monday – Saturday: 9:00 AM – 5:00 PM</p>
+                  <p class="text-xs text-crimson font-semibold mt-0.5">Sunday: Closed (Prior Appointment Only)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <i class="fa-brands fa-whatsapp text-emerald-400 mt-1 text-base"></i>
+                <div>
+                  <p class="font-semibold text-white">Casting Desk & WhatsApp</p>
+                  <a href="tel:+917674808090" class="text-gray-300 hover:text-gold transition">+91 76748 08090</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-4">
+            <a href="https://www.google.com/maps/search/?api=1&query=20-427+ekalavya+nagar+Dayanand+Nagar+Rd+no+4+Malkajgiri+Telangana+500047" target="_blank" rel="noopener"
+               class="py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-obsidian font-bold text-xs sm:text-sm text-center hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-diamond-turn-right"></i>
+              <span>Get Directions</span>
+            </a>
+            <a href="https://www.instagram.com/chandu_casting_director?cnvx=bnB6aXA0cDZwbnMx" target="_blank" rel="noopener"
+               class="py-3.5 px-4 rounded-xl bg-white/5 border border-gold/30 text-white font-semibold text-xs sm:text-sm text-center hover:border-gold transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-instagram text-gold"></i>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Google Map -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-gold/25 shadow-2xl min-h-[380px] bg-charcoal">
+          <iframe
+            title="Chandu Casting Club Malkajgiri Google Map"
+            src="https://maps.google.com/maps?q=20-427%20ekalavya%20nagar,%20Dayanand%20Nagar%20Rd,%20no%204,%20Malkajgiri,%20Telangana%20500047&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[380px] border-0 filter contrast-110"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050507] border-t border-gold/15 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="logo.jpg" alt="Chandu Casting Club" class="w-10 h-10 rounded-full border border-gold/50 object-cover">
+        <div>
+          <p class="font-cinzel font-bold text-gold">CHANDU CASTING CLUB</p>
+          <p class="text-xs text-gray-500">Malkajgiri, Hyderabad • Film & Web Series Casting</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5 text-sm text-gray-400">
+        <a href="#home" class="hover:text-gold transition">Home</a>
+        <a href="#services" class="hover:text-gold transition">Services</a>
+        <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+        <a href="#location" class="hover:text-gold transition">Map</a>
+      </div>
+
+      <p class="text-xs text-gray-500 text-center md:text-right">
+        © 2026 Chandu Casting Club. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP QUICK BUTTON -->
+  <a href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club,%20I%20want%20to%20enquire%20about%20auditions." target="_blank"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-2xl transition transform hover:scale-110"
+     aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-lg flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-11 right-0 text-white hover:text-gold text-2xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Gallery Preview" class="w-full max-h-[80vh] object-contain rounded-2xl border border-gold/30">
+      <p id="lightboxCaption" class="text-center text-goldLight font-cinzel text-sm sm:text-base mt-3"></p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS & GSAP ANIMATIONS -->
+  <script>
+    // Mobile Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+
+    // Close mobile drawer when clicking any link
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    });
+
+    // Mobile Services Accordion Dropdown
+    const mobileServiceToggle = document.getElementById('mobileServiceToggle');
+    const mobileServiceList = document.getElementById('mobileServiceList');
+    const mobileServiceIcon = document.getElementById('mobileServiceIcon');
+    mobileServiceToggle.addEventListener('click', () => {
+      mobileServiceList.classList.toggle('hidden');
+      mobileServiceIcon.classList.toggle('rotate-180');
+    });
+
+    // Lightbox Functions
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    // Direct WhatsApp Form Submission
+    document.getElementById('whatsappAuditionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('actorName').value.trim();
+      const age = document.getElementById('actorAge').value.trim();
+      const city = document.getElementById('actorCity').value.trim();
+      const role = document.getElementById('actorRole').value;
+      const exp = document.getElementById('actorExp').value.trim() || 'Fresher / Enthusiast';
+
+      const message = `*CHANDU CASTING CLUB — AUDITION PROFILE*%0A%0A` +
+                      `*Name:* ${encodeURIComponent(name)}%0A` +
+                      `*Age & Gender:* ${encodeURIComponent(age)}%0A` +
+                      `*City:* ${encodeURIComponent(city)}%0A` +
+                      `*Category:* ${encodeURIComponent(role)}%0A` +
+                      `*Languages & Experience:* ${encodeURIComponent(exp)}%0A%0A` +
+                      `_Sending my portfolio photos & intro video next._`;
+
+      window.open(`https://wa.me/917674808090?text=${message}`, '_blank');
+    });
+
+    // GSAP Cinematic Animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero-stagger', {
+      y: 35,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.18,
+      ease: 'power3.out'
+    });
+
+    gsap.to('#heroBg', {
+      yPercent: 18,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#home',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    gsap.utils.toArray('.reveal-up').forEach((elem) => {
+      gsap.from(elem, {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: elem,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+  </script>
+</body>
+</html>
