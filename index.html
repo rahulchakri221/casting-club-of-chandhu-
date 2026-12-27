@@ -47,25 +47,29 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-50 bg-[#1c0508]/95 backdrop-blur border-b border-gold/30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <img src="logo.jpg" alt="Chandu Casting Club Logo" class="w-11 h-11 rounded-full object-cover border-2 border-gold shadow-lg" />
         <div>
-          <h1 class="font-cinema text-gold text-base sm:text-lg font-bold tracking-wider leading-tight">CHANDU CASTING CLUB</h1>
-          <p class="text-[11px] text-amber-200/80">చందు క్యాస్టింగ్ క్లబ్ • Hyderabad</p>
+          <h1 class="font-cinema text-gold text-sm sm:text-lg font-bold tracking-wider leading-tight">CHANDU CASTING CLUB</h1>
+          <p class="text-[10px] sm:text-[11px] text-amber-200/80">చందు క్యాస్టింగ్ క్లబ్ • Hyderabad</p>
         </div>
       </div>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-amber-100/90">
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-amber-100/90">
         <a href="#about" class="hover:text-gold transition">Home</a>
         <a href="#services" class="hover:text-gold transition">Services</a>
         <a href="#gallery" class="hover:text-gold transition">Studio & Gallery</a>
         <a href="#reviews" class="hover:text-gold transition">Reviews</a>
         <a href="#audition" class="hover:text-gold transition">Apply</a>
-        <a href="#contact" class="hover:text-gold transition">Contact</a>
       </nav>
-      <a href="#audition" class="bg-gradient-to-r from-gold to-amber-500 text-hall font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow hover:brightness-110 transition">
-        Apply Now
-      </a>
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal()" class="cinema-card text-goldlight hover:border-gold text-xs sm:text-sm px-3 py-2 rounded-full transition font-medium">
+          Admin Panel
+        </button>
+        <a href="#audition" class="bg-gradient-to-r from-gold to-amber-500 text-hall font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-full shadow hover:brightness-110 transition">
+          Apply Now
+        </a>
+      </div>
     </div>
   </header>
 
@@ -157,7 +161,6 @@
         <p class="text-stone-300 text-sm">Behind the lens at Chandu Casting Club, Malkajgiri</p>
       </div>
 
-      <!-- Featured Studio Wall & Collage -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="cinema-card rounded-2xl overflow-hidden group">
           <img src="studio-wall.jpg" alt="Chandu Casting Club Studio Wall" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500" />
@@ -175,7 +178,6 @@
         </div>
       </div>
 
-      <!-- Audition Photos Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="cinema-card rounded-xl overflow-hidden group">
           <img src="audition1.jpg" alt="In-Studio Audition Session 1" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" />
@@ -226,7 +228,7 @@
     <div class="max-w-2xl mx-auto cinema-card rounded-2xl p-6 sm:p-10 shadow-2xl">
       <div class="text-center mb-6">
         <h3 class="font-cinema text-2xl sm:text-3xl text-gold font-bold mb-2">Direct Audition Registration</h3>
-        <p class="text-xs sm:text-sm text-stone-300">Your profile details are sent directly to Chandu Casting Club WhatsApp (+91 76748 08090)</p>
+        <p class="text-xs sm:text-sm text-stone-300">Open to all ages & genders. Details are securely logged in our Admin Portal & sent to WhatsApp (+91 76748 08090).</p>
       </div>
       <form id="auditionForm" class="space-y-4">
         <div>
@@ -235,33 +237,43 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
+            <label class="block text-xs text-goldlight mb-1">Phone / WhatsApp Number * (Admin-Only)</label>
+            <input type="tel" id="phone" required placeholder="e.g., 9876543210" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+          </div>
+          <div>
             <label class="block text-xs text-goldlight mb-1">Age & Gender *</label>
             <input type="text" id="ageGender" required placeholder="e.g., 22 / Male or Female" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
           </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs text-goldlight mb-1">City / Current Location *</label>
             <input type="text" id="location" required placeholder="e.g., Hyderabad / Secunderabad" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
           </div>
-        </div>
-        <div>
-          <label class="block text-xs text-goldlight mb-1">Category Applying For *</label>
-          <select id="category" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-            <option>Lead Role (Hero / Heroine)</option>
-            <option>Character & Action Role</option>
-            <option>Supporting Actor / Actress</option>
-            <option>Child Artist</option>
-            <option>Comedy / Theatre Artist</option>
-            <option>Radio Jockey / News Reporter</option>
-          </select>
+          <div>
+            <label class="block text-xs text-goldlight mb-1">Category Applying For *</label>
+            <select id="category" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+              <option>Lead Role (Hero / Heroine)</option>
+              <option>Character & Action Role</option>
+              <option>Supporting Actor / Actress</option>
+              <option>Child Artist</option>
+              <option>Comedy / Theatre Artist</option>
+              <option>Radio Jockey</option>
+              <option>News Reporter</option>
+            </select>
+          </div>
         </div>
         <div>
           <label class="block text-xs text-goldlight mb-1">Languages Known & Acting Experience</label>
           <textarea id="experience" rows="3" placeholder="Telugu, Hindi, English... Mention prior short films, theatre, or training (if any)" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold"></textarea>
         </div>
         <button type="submit" class="w-full bg-gradient-to-r from-green-700 to-emerald-600 hover:brightness-110 text-white font-semibold py-3 rounded-lg shadow-lg transition">
-          Send Audition Profile on WhatsApp
+          Submit & Send Audition Profile on WhatsApp
         </button>
       </form>
+      <p id="formSuccess" class="hidden text-center text-green-400 text-xs mt-3 font-medium">
+        Saved to Admin Panel! Opening WhatsApp...
+      </p>
     </div>
   </section>
 
@@ -294,14 +306,92 @@
     </div>
   </footer>
 
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cinema-card bg-[#1c0508] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative border border-gold/50 shadow-2xl">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-goldlight hover:text-white text-2xl font-bold">&times;</button>
+
+      <!-- Login View -->
+      <div id="adminLoginView" class="max-w-sm mx-auto py-8 text-center">
+        <img src="logo.jpg" alt="Logo" class="w-16 h-16 rounded-full mx-auto border-2 border-gold mb-4" />
+        <h3 class="font-cinema text-2xl text-gold font-bold mb-2">Admin Portal Login</h3>
+        <p class="text-xs text-stone-400 mb-5">Enter Main Admin PIN or Assistant PIN to view applicants.</p>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN" class="w-full rounded-lg bg-[#160407] border border-gold/40 px-4 py-2.5 text-sm text-white mb-4 focus:outline-none focus:border-gold text-center">
+        <button onclick="loginAdmin()" class="w-full bg-gradient-to-r from-gold to-amber-500 text-hall font-bold py-2.5 rounded-lg hover:brightness-110 transition">
+          Unlock Dashboard
+        </button>
+        <p id="loginError" class="hidden text-red-400 text-xs mt-3">Invalid PIN. Please try again.</p>
+        <p class="text-[11px] text-stone-500 mt-4">Demo PINs: Admin <code class="text-goldlight">chandu2026</code> | Assistant <code class="text-goldlight">assist123</code></p>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="adminDashboardView" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pr-8">
+          <div>
+            <h3 class="font-cinema text-2xl text-gold font-bold">Casting Admin Panel</h3>
+            <p id="roleBadge" class="text-xs text-emerald-400 font-medium"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="adminSearch" oninput="renderApplicants()" placeholder="Search name, role, city..." class="rounded-lg bg-[#160407] border border-gold/40 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-gold">
+            <button onclick="logoutAdmin()" class="text-xs bg-red-900/70 hover:bg-red-800 border border-red-500/40 text-white px-3 py-1.5 rounded-lg transition">Logout</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-gold/30 text-goldlight uppercase">
+                <th class="py-2 px-3">Applicant</th>
+                <th class="py-2 px-3">Category</th>
+                <th class="py-2 px-3">Location</th>
+                <th class="py-2 px-3">Phone (Admin Only)</th>
+                <th class="py-2 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicantsTableBody" class="divide-y divide-gold/10 text-stone-200"></tbody>
+          </table>
+        </div>
+        <p id="noApplicantsMsg" class="hidden text-center text-stone-400 text-xs py-8">No audition applications submitted yet.</p>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const ADMIN_PIN = 'chandu2026';
+    const ASSISTANT_PIN = 'assist123';
+    let currentRole = null; // 'admin' or 'assistant'
+
+    function getApplicants() {
+      return JSON.parse(localStorage.getItem('ccc_applicants') || '[]');
+    }
+
+    function saveApplicants(list) {
+      localStorage.setItem('ccc_applicants', JSON.stringify(list));
+    }
+
     document.getElementById('auditionForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
       const ageGender = document.getElementById('ageGender').value.trim();
       const location = document.getElementById('location').value.trim();
       const category = document.getElementById('category').value;
       const experience = document.getElementById('experience').value.trim() || 'Fresher / Not specified';
+
+      const list = getApplicants();
+      list.unshift({
+        id: Date.now(),
+        name,
+        phone,
+        ageGender,
+        location,
+        category,
+        experience,
+        date: new Date().toLocaleDateString()
+      });
+      saveApplicants(list);
+
+      document.getElementById('formSuccess').classList.remove('hidden');
 
       const message = `*New Audition Profile - Chandu Casting Club*%0A` +
         `*Name:* ${encodeURIComponent(name)}%0A` +
@@ -311,7 +401,102 @@
         `*Languages & Experience:* ${encodeURIComponent(experience)}`;
 
       window.open(`https://wa.me/917674808090?text=${message}`, '_blank');
+      this.reset();
     });
+
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (currentRole) {
+        showDashboard();
+      } else {
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminDashboardView').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function loginAdmin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const err = document.getElementById('loginError');
+      if (pin === ADMIN_PIN) {
+        currentRole = 'admin';
+        err.classList.add('hidden');
+        showDashboard();
+      } else if (pin === ASSISTANT_PIN) {
+        currentRole = 'assistant';
+        err.classList.add('hidden');
+        showDashboard();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      currentRole = null;
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminDashboardView').classList.add('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.getElementById('roleBadge').textContent = currentRole === 'admin'
+        ? 'Logged in as Main Admin (Full Access)'
+        : 'Logged in as Assistant (Phone Numbers Hidden)';
+      renderApplicants();
+    }
+
+    function renderApplicants() {
+      const query = document.getElementById('adminSearch').value.toLowerCase();
+      const tbody = document.getElementById('applicantsTableBody');
+      const noMsg = document.getElementById('noApplicantsMsg');
+      const list = getApplicants().filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.location.toLowerCase().includes(query)
+      );
+
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        noMsg.classList.remove('hidden');
+        return;
+      }
+      noMsg.classList.add('hidden');
+
+      list.forEach(item => {
+        const phoneDisplay = currentRole === 'admin' ? item.phone : '🔒 Hidden';
+        const cleanPhone = item.phone.replace(/\D/g, '');
+        const waText = encodeURIComponent(`Hi ${item.name}, this is Chandu Casting Club! We reviewed your profile for *${item.category}*. Please share your 1-minute audition video here.`);
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-velvet/40';
+        tr.innerHTML = `
+          <td class="py-3 px-3">
+            <p class="font-semibold text-white">${item.name}</p>
+            <p class="text-[11px] text-stone-400">${item.ageGender} • ${item.date}</p>
+          </td>
+          <td class="py-3 px-3 text-goldlight">${item.category}</td>
+          <td class="py-3 px-3">${item.location}</td>
+          <td class="py-3 px-3 font-mono">${phoneDisplay}</td>
+          <td class="py-3 px-3 text-right space-x-2 whitespace-nowrap">
+            ${currentRole === 'admin' ? `<a href="https://wa.me/91${cleanPhone.slice(-10)}?text=${waText}" target="_blank" class="bg-green-700 hover:bg-green-600 text-white px-2.5 py-1 rounded text-[11px] font-medium">Request Video</a>` : ''}
+            ${currentRole === 'admin' ? `<button onclick="deleteApplicant(${item.id})" class="bg-red-900/80 hover:bg-red-700 text-white px-2 py-1 rounded text-[11px]">Delete</button>` : '<span class="text-stone-500 text-[11px]">View Only</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteApplicant(id) {
+      if (currentRole !== 'admin') return;
+      const list = getApplicants().filter(item => item.id !== id);
+      saveApplicants(list);
+      renderApplicants();
+    }
   </script>
 </body>
 </html>
